@@ -1,6 +1,8 @@
 using System.Text.Json.Nodes;
 using System.Windows.Controls;
 using System.Windows.Forms;
+using TrayClockApp.Core;
+using TrayClockApp.Infra;
 using ContextMenu = System.Windows.Controls.ContextMenu;
 using MenuItem = System.Windows.Controls.MenuItem;
 
@@ -31,7 +33,7 @@ public class AntiBurnInMenuItem : MenuItemBase
     {
         menu.Items.Add(new Separator());
 
-        var antiBurnInMenu = new MenuItem { Header = HeaderText };
+        var antiBurnInMenu = new MenuItem { Header = HeaderText, Icon = MenuIcon.Wpf(AppIcons.MenuAntiBurnIn) };
         _brightness.AddUiSubMenu(antiBurnInMenu);
         antiBurnInMenu.Items.Add(new Separator());
         _color.AddUiSubMenu(antiBurnInMenu);
@@ -43,7 +45,7 @@ public class AntiBurnInMenuItem : MenuItemBase
     {
         menu.Items.Add(new ToolStripSeparator());
 
-        var antiBurnInMenu = new ToolStripMenuItem(HeaderText);
+        var antiBurnInMenu = MenuIcon.TrayItem(HeaderText, AppIcons.MenuAntiBurnIn, menu);
         _brightness.AddTraySubMenu(antiBurnInMenu);
         antiBurnInMenu.DropDownItems.Add(new ToolStripSeparator());
         _color.AddTraySubMenu(antiBurnInMenu);

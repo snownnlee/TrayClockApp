@@ -113,7 +113,7 @@ public class PowerLabel : LabelBase
     public override void AddUiMenuItem(ContextMenu menu)
     {
         menu.Items.Add(new Separator());
-        var powerMenu = new MenuItem { Header = "功耗 >>> " };
+        var powerMenu = new MenuItem { Header = "功耗 >>> ", Icon = MenuIcon.Wpf(AppIcons.MenuPowerUsage) };
         BuildDropDownWpf(powerMenu, () => menu.IsOpen = false);
         menu.Items.Add(powerMenu);
     }
@@ -121,7 +121,7 @@ public class PowerLabel : LabelBase
     public override void AddTrayMenuItem(WF.ContextMenuStrip menu)
     {
         menu.Items.Add(new WF.ToolStripSeparator());
-        var powerMenu = new WF.ToolStripMenuItem("功耗 >>> ");
+        var powerMenu = MenuIcon.TrayItem("功耗 >>> ", AppIcons.MenuPowerUsage, menu);
         BuildDropDownTray(powerMenu);
         menu.Items.Add(powerMenu);
     }

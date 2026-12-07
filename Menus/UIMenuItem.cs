@@ -41,7 +41,7 @@ public class UiMenuItem(List<ILabel> labels) : MenuItemBase
     {
         menu.Items.Add(new Separator());
 
-        var positionMenu = new MenuItem { Header = "界面 >>> " };
+        var positionMenu = new MenuItem { Header = "界面 >>> ", Icon = MenuIcon.Wpf(AppIcons.MenuUi) };
 
         var refreshItem = new MenuItem { Header = "刷新" };
         refreshItem.Click += (_, _) =>
@@ -124,7 +124,7 @@ public class UiMenuItem(List<ILabel> labels) : MenuItemBase
     {
         menu.Items.Add(new ToolStripSeparator());
 
-        var positionMenu = new ToolStripMenuItem("界面 >>> ");
+        var positionMenu = MenuIcon.TrayItem("界面 >>> ", AppIcons.MenuUi, menu);
 
         var refreshItem = new ToolStripMenuItem("刷新");
         refreshItem.Click += (_, _) =>

@@ -107,7 +107,7 @@ public class NetSpeedLabel : LabelBase
     public override void AddUiMenuItem(ContextMenu menu)
     {
         menu.Items.Add(new Separator());
-        var interfaceMenu = new MenuItem { Header = "网络接口 >>> " };
+        var interfaceMenu = new MenuItem { Header = "网络接口 >>> ", Icon = MenuIcon.Wpf(AppIcons.MenuNetworkInterface) };
         var interfaces = GetUsableInterfaces();
         if (interfaces.Count == 0)
             interfaceMenu.Items.Add(new MenuItem { Header = "未检测到网络接口", IsEnabled = false });
@@ -129,7 +129,7 @@ public class NetSpeedLabel : LabelBase
     public override void AddTrayMenuItem(WF.ContextMenuStrip menu)
     {
         menu.Items.Add(new WF.ToolStripSeparator());
-        var interfaceMenu = new WF.ToolStripMenuItem("网络接口 >>> ");
+        var interfaceMenu = MenuIcon.TrayItem("网络接口 >>> ", AppIcons.MenuNetworkInterface, menu);
         var interfaces = GetUsableInterfaces().ToList();
         if (interfaces.Count == 0)
             interfaceMenu.DropDownItems.Add(new WF.ToolStripMenuItem("未检测到网络接口") { Enabled = false });

@@ -21,7 +21,11 @@ public class InteractionMenuItem : MenuItemBase
     {
         menu.Items.Add(new Separator());
 
-        var item = new MenuItem { Header = _interaction ? DisableInteraction : EnableInteraction };
+        var item = new MenuItem
+        {
+            Header = _interaction ? DisableInteraction : EnableInteraction,
+            Icon = MenuIcon.Wpf(AppIcons.MenuInteraction)
+        };
         item.Click += (_, _) => ToggleInteraction();
         menu.Items.Add(item);
     }
@@ -30,7 +34,8 @@ public class InteractionMenuItem : MenuItemBase
     {
         menu.Items.Add(new ToolStripSeparator());
 
-        var item = new ToolStripMenuItem(_interaction ? DisableInteraction : EnableInteraction);
+        var item = MenuIcon.TrayItem(_interaction ? DisableInteraction : EnableInteraction,
+            AppIcons.MenuInteraction, menu);
         item.Click += (_, _) => ToggleInteraction();
         menu.Items.Add(item);
     }

@@ -1,4 +1,5 @@
 using System.Windows.Forms;
+using TrayClockApp.Core;
 using TrayClockApp.Infra;
 using ContextMenu = System.Windows.Controls.ContextMenu;
 using MenuItem = System.Windows.Controls.MenuItem;
@@ -12,21 +13,29 @@ public class ShowHideMenuItem : MenuItemBase
 
     public override void AddUiMenuItem(ContextMenu menu)
     {
-        var item = new MenuItem { Header = Window!.IsVisible ? Hide : Show };
+        var visible = Window!.IsVisible;
+        var item = new MenuItem
+        {
+            Header = visible ? Hide : Show,
+            Icon = MenuIcon.Wpf(visible ? AppIcons.MenuHide : AppIcons.MenuShow)
+        };
         item.Click += (_, _) => ToggleAndToast();
         menu.Items.Add(item);
     }
 
     public override void AddTrayMenuItem(ContextMenuStrip menu)
     {
-        var item = new ToolStripMenuItem(Window!.IsVisible ? Hide : Show);
+        var item = MenuIcon.TrayItem(Window!.IsVisible ? Hide : Show, Glyph(Window.IsVisible), menu);
         item.Click += (_, _) =>
         {
             ToggleAndToast();
             item.Text = Window.IsVisible ? Hide : Show;
+            MenuIcon.ApplyTo(item, Glyph(Window.IsVisible), menu);
         };
         menu.Items.Add(item);
     }
+
+    private static string? Glyph(bool visible) => visible ? AppIcons.MenuHide : AppIcons.MenuShow;
 
     private void ToggleAndToast()
     {

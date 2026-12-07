@@ -2,6 +2,7 @@ using System.Security.Principal;
 using System.Windows;
 using System.Windows.Forms;
 using TrayClockApp.Core;
+using TrayClockApp.Infra;
 using MessageBox = System.Windows.MessageBox;
 
 namespace TrayClockApp.Menus;
@@ -22,13 +23,13 @@ public class RestartMenuItem : MenuItemBase
         // 已经是管理员权限：提权重启没有意义，直接一个“重启”项
         if (IsAdministrator)
         {
-            var singleItem = new ToolStripMenuItem(RestartText);
+            var singleItem = MenuIcon.TrayItem(RestartText, AppIcons.MenuRestart, menu);
             singleItem.Click += (_, _) => ConfirmAndPublish(EventType.Restart);
             menu.Items.Add(singleItem);
             return;
         }
 
-        var restartMenu = new ToolStripMenuItem(HeaderText);
+        var restartMenu = MenuIcon.TrayItem(HeaderText, AppIcons.MenuRestart, menu);
 
         var restartItem = new ToolStripMenuItem(RestartText);
         restartItem.Click += (_, _) => ConfirmAndPublish(EventType.Restart);

@@ -31,7 +31,7 @@ public class ToFrontMenuItem : MenuItemBase
     {
         menu.Items.Add(new ToolStripSeparator());
 
-        var item = new ToolStripMenuItem("置顶");
+        var item = MenuIcon.TrayItem("置顶", AppIcons.MenuToFront, menu);
         item.MouseUp += async (_, e) =>
         {
             if (e.Button != MouseButtons.Left) return;

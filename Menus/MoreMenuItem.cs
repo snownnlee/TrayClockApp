@@ -1,6 +1,8 @@
 using System.Text.Json.Nodes;
 using System.Windows.Controls;
 using System.Windows.Forms;
+using TrayClockApp.Core;
+using TrayClockApp.Infra;
 using TrayClockApp.Menus.MoreMenu;
 using ContextMenu = System.Windows.Controls.ContextMenu;
 using MenuItem = System.Windows.Controls.MenuItem;
@@ -23,7 +25,7 @@ public class MoreMenuItem : MenuItemBase
 
     public override void AddUiMenuItem(ContextMenu menu)
     {
-        var moreFunctionMenu = new MenuItem { Header = "更多 >>> " };
+        var moreFunctionMenu = new MenuItem { Header = "更多 >>> ", Icon = MenuIcon.Wpf(AppIcons.MenuMore) };
 
         var hasMoreMenuItem = _moreMenuItems.Aggregate(false, (current, moreMenuItem) => current | moreMenuItem.AddUiMenuItem(moreFunctionMenu));
 
@@ -36,7 +38,7 @@ public class MoreMenuItem : MenuItemBase
     {
         menu.Items.Add(new ToolStripSeparator());
 
-        var moreFunctionMenu = new ToolStripMenuItem("更多 >>> ");
+        var moreFunctionMenu = MenuIcon.TrayItem("更多 >>> ", AppIcons.MenuMore, menu);
         foreach (var moreMenuItem in _moreMenuItems) moreMenuItem.AddTrayMenuItem(moreFunctionMenu);
         menu.Items.Add(moreFunctionMenu);
     }

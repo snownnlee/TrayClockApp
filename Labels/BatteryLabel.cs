@@ -87,7 +87,7 @@ public class BatteryLabel : LabelBase
     public override void AddUiMenuItem(ContextMenu menu)
     {
         menu.Items.Add(new Separator());
-        var batteryMenu = new MenuItem { Header = "电源 >>> " };
+        var batteryMenu = new MenuItem { Header = "电源 >>> ", Icon = MenuIcon.Wpf(AppIcons.MenuPowerSource) };
         var powerSources = _powerSources;
         if (powerSources.Count == 0)
             batteryMenu.Items.Add(new MenuItem { Header = "未检测到电源", IsEnabled = false });
@@ -108,7 +108,7 @@ public class BatteryLabel : LabelBase
     public override void AddTrayMenuItem(WF.ContextMenuStrip menu)
     {
         menu.Items.Add(new WF.ToolStripSeparator());
-        var batteryMenu = new WF.ToolStripMenuItem("电源 >>> ");
+        var batteryMenu = MenuIcon.TrayItem("电源 >>> ", AppIcons.MenuPowerSource, menu);
         var powerSources = _powerSources;
         if (powerSources.Count == 0)
             batteryMenu.DropDownItems.Add(new WF.ToolStripMenuItem("未检测到电源") { Enabled = false });

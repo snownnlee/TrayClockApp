@@ -1,5 +1,6 @@
 using System.Windows.Forms;
 using TrayClockApp.Core;
+using TrayClockApp.Infra;
 
 namespace TrayClockApp.Menus;
 
@@ -9,7 +10,7 @@ public class ExitMenuItem : MenuItemBase
     {
         menu.Items.Add(new ToolStripSeparator());
 
-        var item = new ToolStripMenuItem("退出");
+        var item = MenuIcon.TrayItem("退出", AppIcons.MenuExit, menu);
         item.Click += (_, _) => EventBus.Publish(EventType.Exit);
         menu.Items.Add(item);
     }

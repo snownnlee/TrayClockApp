@@ -27,7 +27,7 @@ public class AboutMenuItem : MenuItemBase
     {
         menu.Items.Add(new ToolStripSeparator());
 
-        var aboutItem = new ToolStripMenuItem("关于");
+        var aboutItem = MenuIcon.TrayItem("关于", AppIcons.MenuAbout, menu);
 
         var versionItem = new ToolStripMenuItem($"当前版本：{AppVersion.Display}");
         versionItem.Click += (_, _) => ShowVersionInfo();

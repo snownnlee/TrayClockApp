@@ -33,7 +33,7 @@ public class OpacityMenuItem : MenuItemBase
     {
         menu.Items.Add(new Separator());
 
-        var opacityMenu = new MenuItem { Header = "不透明度 >>> " };
+        var opacityMenu = new MenuItem { Header = "不透明度 >>> ", Icon = MenuIcon.Wpf(AppIcons.MenuOpacity) };
         var selected = GetSelectedIndex();
         for (var i = 0; i < OpacityList.Length; i++)
         {
@@ -58,7 +58,7 @@ public class OpacityMenuItem : MenuItemBase
     {
         menu.Items.Add(new ToolStripSeparator());
 
-        var opacityMenu = new ToolStripMenuItem("不透明度 >>> ");
+        var opacityMenu = MenuIcon.TrayItem("不透明度 >>> ", AppIcons.MenuOpacity, menu);
         var selected = GetSelectedIndex();
         for (var i = 0; i < OpacityList.Length; i++)
         {
