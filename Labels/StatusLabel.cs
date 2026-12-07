@@ -14,6 +14,11 @@ public class StatusLabel : LabelBase
     private KeepAwakeMode _shownMode = KeepAwakeMode.None;
     private bool _subscribed;
 
+    public override string DisplayName => "状态";
+
+    /// <summary>可见性完全由常亮功能状态决定，不参与「选择显示标签」开关。</summary>
+    public override bool CanUserToggle => false;
+
     public override void Init()
     {
         base.Init();

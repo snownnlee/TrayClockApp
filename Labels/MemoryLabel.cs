@@ -10,6 +10,8 @@ public partial class MemoryLabel : LabelBase
     private Timer? _sampler;
     private MemoryStatusEx _status = new() { DwLength = (uint)Marshal.SizeOf<MemoryStatusEx>() };
 
+    public override string DisplayName => "内存";
+
     [LibraryImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool GlobalMemoryStatusEx(ref MemoryStatusEx lpBuffer);

@@ -29,6 +29,8 @@ public class NetSpeedLabel : LabelBase
 
     private Timer? _sampler;
 
+    public override string DisplayName => "网速";
+
     public override void Init()
     {
         base.Init();

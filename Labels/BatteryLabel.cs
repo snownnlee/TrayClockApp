@@ -31,6 +31,8 @@ public class BatteryLabel : LabelBase
 
     private Timer? _sampler;
 
+    public override string DisplayName => "电池";
+
     public override void Init()
     {
         base.Init();

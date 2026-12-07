@@ -14,6 +14,12 @@ public abstract class LabelBase : ILabel
 
     private bool Started { get; set; }
 
+    public abstract string DisplayName { get; }
+
+    public virtual bool CanUserToggle => true;
+
+    public bool UserVisible { get; private set; } = true;
+
     public virtual void Init()
     {
         Text.FontFamily = new FontFamily(Constants.EmojiFont);
@@ -56,6 +62,19 @@ public abstract class LabelBase : ILabel
     public virtual void OnStop()
     {
         Started = false;
+    }
+
+    public void SetUserVisible(bool visible)
+    {
+        UserVisible = visible;
+        ApplyUserVisible();
+    }
+
+    /// <summary>按用户开关刷新可见性。标签自身另有动态隐藏逻辑时需重写以合并两者。</summary>
+    private void ApplyUserVisible()
+    {
+        // 收起时不占位，悬浮条宽度随可见标签数量变化
+        Text.Visibility = UserVisible ? Visibility.Visible : Visibility.Collapsed;
     }
 
     public TextBlock GetTextBlock()

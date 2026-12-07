@@ -15,6 +15,13 @@ public static class WindowUtil
         MessageBox.Show(message, title, MessageBoxButton.OK, MessageBoxImage.Error);
     }
 
+    /// <summary>是/否确认框，默认落在“否”，回车不会误确认。</summary>
+    public static bool Confirm(string title, string message)
+    {
+        return MessageBox.Show(message, title, MessageBoxButton.YesNo, MessageBoxImage.Question,
+            MessageBoxResult.No) == MessageBoxResult.Yes;
+    }
+
     public static void ShowToast(string message) => ShowToast(message, TimeSpan.FromSeconds(2));
 
     public static void ShowToast(string message, TimeSpan duration)

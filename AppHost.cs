@@ -40,7 +40,7 @@ public class AppHost(Application application)
             new ShowHideMenuItem(),
             new ToFrontMenuItem(),
             new InteractionMenuItem(),
-            new UiMenuItem(),
+            new UiMenuItem(_labels),
             new AntiBurnInMenuItem(),
             new OpacityMenuItem(),
             new LabelComponentMenuItem(_labels),

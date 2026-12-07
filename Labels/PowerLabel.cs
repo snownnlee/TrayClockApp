@@ -78,6 +78,8 @@ public class PowerLabel : LabelBase
     /// <summary>采样重入保护：Timer 不保证回调不重叠，而 PowerMonitor.Sample() 必须串行调用。</summary>
     private int _sampling;
 
+    public override string DisplayName => "功耗";
+
     public override void Init()
     {
         base.Init();

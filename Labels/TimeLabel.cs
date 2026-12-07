@@ -5,6 +5,8 @@ namespace TrayClockApp.Labels;
 
 public class TimeLabel : LabelBase
 {
+    public override string DisplayName => "时间";
+
     public override void Init()
     {
         base.Init();
